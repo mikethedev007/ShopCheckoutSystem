@@ -80,26 +80,61 @@ public class ShopCheckoutSystem {
         
         int orangeCount = 0;
         int appleCount = 0;
+        double appleDiscount = 0;
+        double orangeDiscount = 0;
         double billTotal = 0;
         
         for(String p : shoppinglist) {
             if(p.equalsIgnoreCase("orange")) {
                 orangeCount += 1;
-                billTotal += ORANGE_PRICE;
+                //billTotal += ORANGE_PRICE;
             }
             
             if(p.equalsIgnoreCase("apple")) {
                 appleCount += 1;
-                billTotal += APPLE_PRICE;
+                //billTotal += APPLE_PRICE;
             }
         }
         
+        //int count1 = orangeCount / 3;
+        //int count2 = appleCount / 2;
+        
+        //System.out.println("orange divide: " + count1 + ", apple divide=" + count2 );
+
+        //Apply Discounts (Step 2)
+        orangeDiscount = GetDiscount("orange", orangeCount);
+        appleDiscount = GetDiscount("apple", appleCount);
+        billTotal = billTotal - (orangeDiscount + appleDiscount);
+        
         System.out.println("");
         System.out.println("Number of Oranges: " + orangeCount);
+        System.out.println("Orange Discount: " + orangeDiscount);
         System.out.println("");
         System.out.println("Number of Apples: " + appleCount);
+        System.out.println("Apple Discount: " + appleDiscount);
         System.out.println("");
         System.out.println("Total Bill: " + billTotal);
         System.out.println("");
+    }
+    
+    static double GetDiscount(String producttype, int itemcount) {
+        double totaldiscount = 0;
+        double totalPriceBeforeDiscount = 0;
+        
+        if(producttype.equals("orange")) {
+            totalPriceBeforeDiscount = itemcount * ORANGE_PRICE;
+            totaldiscount = (itemcount / 3) * ORANGE_PRICE;
+            totaldiscount = totalPriceBeforeDiscount - totaldiscount;
+            System.out.println("Total Orange Discount: " + totaldiscount);
+            return totaldiscount;
+        }
+        else {  
+            totalPriceBeforeDiscount = itemcount * APPLE_PRICE;
+            totaldiscount = (itemcount / 2) * APPLE_PRICE;
+            totaldiscount = totalPriceBeforeDiscount - totaldiscount;
+            System.out.println("Total Apple Discount: " + totaldiscount);
+
+            return totaldiscount;
+        }
     }
 }
